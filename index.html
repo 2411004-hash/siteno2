@@ -683,7 +683,6 @@
 
     btnGoSupport?.addEventListener("click", () => {
       location.hash = "#/support";
-      // 스크롤/포커스는 router에서 처리
     });
 
     const supportStatus = $("#supportStatus");
@@ -720,10 +719,7 @@
           `사유: ${reason.length > 80 ? reason.slice(0,80) + "…" : reason}`;
       }
 
-      // 접수 완료 처리 + cancel 페이지의 finish 활성화
       setRequested();
-
-      // 제출 후 바로 취소 페이지로 돌아가게(원하면 이 줄 지우면 됨)
       location.hash = "#/cancel";
     });
 
@@ -735,36 +731,48 @@
       }
     });
 
+    /* ================================
+       여기부터: 닫기 강화 버전 (JS만 수정)
+    ================================= */
+    function hardClose(){
+      try { window.open("", "_self"); } catch(e) {}
+      try { window.close(); } catch(e) {}
+      try { self.close(); } catch(e) {}
+    }
+
     function finishAndClose(){
+      // 1) 오프너가 있으면 "닫아달라" 신호도 보냄(팝업으로 열린 경우 성공률↑)
       try {
-        // 부모(오프너)가 있으면 "닫아달라" 신호 전송
-        if (window.opener) window.opener.postMessage({ type: "FINISH_AND_CLOSE" }, "*");
-        window.close();
+        if (window.opener && !window.opener.closed) {
+          try { window.opener.postMessage({ type: "FINISH_AND_CLOSE" }, "*"); } catch(e) {}
+          try { window.opener.focus(); } catch(e) {}
+        }
       } catch(e) {}
 
+      // 2) 즉시 닫기(연속 시도)
+      hardClose();
+      setTimeout(hardClose, 0);
+      setTimeout(hardClose, 30);
+      setTimeout(hardClose, 120);
+
+      // 3) 그래도 안 닫히면 안내(정책상 막힌 케이스)
       setTimeout(() => {
         if (!window.closed) {
           openModal({
             title: "완료",
-            desc: "처리가 완료되었습니다.\n브라우저 정책으로 인해 자동으로 닫히지 않는 경우, 이 탭(또는 창)을 직접 닫아 주세요.",
+            desc:
+              "처리가 완료되었습니다.\n" +
+              "브라우저 정책으로 인해 자동으로 닫히지 않을 수 있습니다.\n" +
+              "이 경우 이 탭(또는 창)을 직접 닫아 주세요.",
             buttons: [
-              {
-                text: "다시 닫기",
-                className: "soft",
-                onClick: () => {
-                  closeModal();
-                  try {
-                    if (window.opener) window.opener.postMessage({ type: "FINISH_AND_CLOSE" }, "*");
-                    window.close();
-                  } catch(e) {}
-                }
-              },
+              { text: "다시 닫기", className: "soft", onClick: () => { closeModal(); hardClose(); setTimeout(hardClose, 30); } },
               { text: "확인", className: "primary", onClick: closeModal }
             ]
           });
         }
-      }, 150);
+      }, 180);
     }
+    /* ================================ */
 
     btnFinish?.addEventListener("click", () => {
       if(!requested) return;
