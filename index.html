@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>설정</title>
+  <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+  <style>
+    :root{
+      --brand:#0f766e;
+      --brand-dark:#0d5e58;
+      --text:#111827;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --bg:#f9fafb;
+      --danger:#ef4444;
+      --ok:#16a34a;
+      --warn:#f59e0b;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:'Pretendard', sans-serif;
+      color:var(--text);
+      background:#fff;
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .wrap{
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .header{
+      margin-bottom: 14px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .title{
+      margin:0 0 6px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(15,118,110,.22);
+      background:#f0fdfa;
+      color:var(--brand);
+      font-size:12px;
+      font-weight:900;
+      white-space:nowrap;
+      height:fit-content;
+      user-select:none;
+    }
+
+    .frame{
+      border:1px solid var(--border);
+      border-radius:14px;
+      overflow:hidden;
+      background:#fff;
+    }
+    .topbar{
+      padding: 12px 14px;
+      border-bottom:1px solid var(--border);
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .crumbs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      align-items:center;
+      min-width:0;
+    }
+    .crumb{
+      font-size:12px;
+      font-weight:900;
+      color:var(--muted);
+      background: var(--bg);
+      border:1px solid var(--border);
+      padding:6px 10px;
+      border-radius:999px;
+      user-select:none;
+    }
+    .crumb.current{
+      color:var(--brand);
+      background:#f0fdfa;
+      border-color: rgba(15,118,110,.22);
+    }
+    .btnTiny{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:10px;
+      padding:8px 10px;
+      font-size:12px;
+      font-weight:900;
+      cursor:pointer;
+    }
+    .btnTiny:hover{ border-color: rgba(15,118,110,.28); }
+
+    .page{
+      padding: 14px 16px 8px;
+      display:none;
+    }
+    .page.active{ display:block; }
+
+    .card{
+      border:1px solid var(--border);
+      border-radius:14px;
+      background:#fff;
+      overflow:hidden;
+      margin-bottom: 12px;
+    }
+    .cardHead{
+      padding: 14px 16px 10px;
+      border-bottom:1px solid var(--border);
+      background:#fff;
+    }
+    .cardTitle{
+      margin:0;
+      font-size: 15.5px;
+      font-weight: 900;
+      letter-spacing:-0.2px;
+    }
+    .cardDesc{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.55;
+    }
+
+    .list{ padding:0; }
+    .item{
+      display:flex;
+      gap:12px;
+      padding: 14px 16px;
+      border-top:1px solid var(--border);
+      align-items:flex-start;
+      background:#fff;
+      cursor:pointer;
+      user-select:none;
+      text-decoration:none;
+      color:inherit;
+      transition: opacity .12s, background .12s;
+    }
+    .item:first-child{ border-top:none; }
+    .item:hover{ background:#fcfcfd; opacity:.98; }
+    .itemMain{ flex:1; min-width:0; }
+    .itemName{
+      font-size: 14.5px;
+      font-weight: 900;
+      margin:0 0 4px;
+      letter-spacing:-0.1px;
+    }
+    .itemSub{
+      margin:0;
+      color:var(--muted);
+      font-size: 13px;
+      line-height:1.55;
+    }
+    .right{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-shrink:0;
+      padding-top:2px;
+    }
+    .tag{
+      font-size:11px;
+      font-weight:900;
+      padding:2px 8px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      color:var(--muted);
+      background:#fff;
+      white-space:nowrap;
+    }
+    .arrow{
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--muted);
+      line-height: 1;
+    }
+
+    .content{
+      padding: 14px 16px 16px;
+      background:#fff;
+    }
+    .kv{
+      display:grid;
+      grid-template-columns: 120px 1fr;
+      gap:8px 10px;
+      font-size:12.8px;
+      margin-top: 10px;
+    }
+    .kv .k{
+      background: var(--bg);
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:8px 10px;
+      color:var(--muted);
+      font-weight:900;
+    }
+    .kv .v{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:8px 10px;
+      font-weight:900;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      justify-content:flex-end;
+      padding: 14px 16px;
+      border-top:1px solid var(--border);
+      background:#fff;
+      flex-wrap:wrap;
+    }
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius:10px;
+      padding:12px 14px;
+      font-size:14px;
+      font-weight:900;
+      transition: background .15s, opacity .15s;
+    }
+    .btn.primary{ background: var(--brand); color:#fff; }
+    .btn.primary:hover{ background: var(--brand-dark); }
+    .btn.ghost{ background:#f3f4f6; color: var(--text); }
+    .btn.danger{ background:#fef2f2; color: var(--danger); }
+    .btn.dim{ opacity:.55; cursor:not-allowed; }
+
+    .hr{ height:1px; background: var(--border); margin: 12px 0; }
+    .note{ margin: 0; color: var(--muted); font-size: 12.8px; line-height: 1.55; }
+
+    .statusLine{
+      margin-top:10px;
+      border:1px solid var(--border);
+      background: var(--bg);
+      border-radius:12px;
+      padding:10px 12px;
+      font-size:12.8px;
+      font-weight:900;
+      color:var(--text);
+      white-space:pre-line;
+    }
+    .statusLine.ok{ border-color: rgba(22,163,74,.25); background: rgba(22,163,74,.08); }
+    .statusLine.warn{ border-color: rgba(245,158,11,.25); background: rgba(245,158,11,.10); }
+    .statusLine.bad{ border-color: rgba(239,68,68,.25); background: rgba(239,68,68,.10); color: var(--danger); }
+
+    .fieldRow{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-top: 10px;
+      flex-wrap:wrap;
+    }
+    .input{
+      flex:1;
+      min-width: 220px;
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:10px 12px;
+      font-size:13.5px;
+      font-weight:800;
+      outline:none;
+    }
+    .input:focus{ border-color: rgba(15,118,110,.35); }
+
+    .textarea{
+      width:100%;
+      min-height: 120px;
+      resize: vertical;
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:10px 12px;
+      font-size:13.5px;
+      font-weight:800;
+      outline:none;
+      line-height:1.6;
+    }
+    .textarea:focus{ border-color: rgba(15,118,110,.35); }
+
+    /* 모달 */
+    .modal-bg{
+      position: fixed;
+      inset: 0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,.35);
+      z-index: 9999;
+      padding: 16px;
+    }
+    .modal{
+      width: min(460px, 100%);
+      background:#fff;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      padding: 18px 18px 16px;
+    }
+    .modal h3{
+      margin:0 0 8px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing:-0.2px;
+    }
+    .modal p{
+      margin:0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+    .modal-actions{
+      display:flex;
+      gap:10px;
+      justify-content:flex-end;
+      flex-wrap:wrap;
+    }
+    .btn.soft{
+      background:#f3f4f6;
+      color: var(--text);
+    }
+  </style>
+</head>
+
+<body>
+  <section class="wrap">
+    <header class="header">
+      <div>
+        <h1 class="title" id="pageTitle">설정</h1>
+        <p class="sub" id="pageSub">설정 메뉴를 확인할 수 있습니다.</p>
+      </div>
+      <div class="pill">설정</div>
+    </header>
+
+    <div class="frame">
+      <div class="topbar">
+        <div class="crumbs" id="crumbs"></div>
+        <button class="btnTiny" id="btnHome" type="button">처음으로</button>
+      </div>
+
+      <!-- SETTINGS ROOT -->
+      <div class="page" id="page-settings" data-crumb="설정">
+        <div class="card">
+          <div class="cardHead">
+            <h2 class="cardTitle">내 설정</h2>
+            <p class="cardDesc">주요 메뉴</p>
+          </div>
+          <div class="list">
+            <a class="item" href="#/subscription">
+              <div class="itemMain">
+                <p class="itemName">구독 관리</p>
+                <p class="itemSub">구독 상태 확인 및 구독 관련 요청</p>
+              </div>
+              <div class="right"><span class="tag">설정</span><span class="arrow">›</span></div>
+            </a>
+            <a class="item" href="#/support">
+              <div class="itemMain">
+                <p class="itemName">고객센터</p>
+                <p class="itemSub">문의 접수 및 상담 안내</p>
+              </div>
+              <div class="right"><span class="tag">기본</span><span class="arrow">›</span></div>
+            </a>
+            <a class="item" href="#/security">
+              <div class="itemMain">
+                <p class="itemName">보안</p>
+                <p class="itemSub">비밀번호 및 2단계 인증</p>
+              </div>
+              <div class="right"><span class="tag">기본</span><span class="arrow">›</span></div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBSCRIPTION -->
+      <div class="page" id="page-subscription" data-crumb="구독 관리">
+        <div class="card">
+          <div class="cardHead">
+            <h2 class="cardTitle">구독 관리</h2>
+            <p class="cardDesc">구독 상태를 확인할 수 있습니다.</p>
+          </div>
+          <div class="content">
+            <div class="kv">
+              <div class="k">플랜</div><div class="v">자동 연장 정기 구독</div>
+              <div class="k">월 요금</div><div class="v">19,900원</div>
+              <div class="k">다음 결제</div><div class="v">2026-01-22</div>
+            </div>
+            <div class="hr"></div>
+            <p class="note">구독 해지 요청은 고객센터에서 접수할 수 있습니다.</p>
+          </div>
+          <div class="actions">
+            <button class="btn ghost" type="button" data-back>이전</button>
+            <a class="btn danger" href="#/cancel" style="text-decoration:none; display:inline-flex; align-items:center;">구독 해지</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUPPORT -->
+      <div class="page" id="page-support" data-crumb="고객센터">
+        <div class="card">
+          <div class="cardHead">
+            <h2 class="cardTitle">고객센터</h2>
+            <p class="cardDesc">문의 접수</p>
+          </div>
+          <div class="content">
+            <p class="note">문의 유형과 내용을 입력해 주세요.</p>
+
+            <div class="hr"></div>
+
+            <div class="kv">
+              <div class="k">유형</div>
+              <div class="v" id="supportTypeText">구독 해지</div>
+
+              <div class="k">계정</div>
+              <div class="v">user@example.com</div>
+            </div>
+
+            <div class="hr"></div>
+
+            <p class="note">사유(필수)</p>
+            <textarea class="textarea" id="reasonText" placeholder="예: 가격이 부담됩니다. 사용 빈도가 낮습니다. 다른 서비스로 이동합니다."></textarea>
+
+            <div class="fieldRow">
+              <button class="btn primary" type="button" id="btnSubmitSupport">제출</button>
+              <button class="btn ghost" type="button" id="btnClearSupport">초기화</button>
+            </div>
+
+            <div class="statusLine warn" id="supportStatus">제출 후 접수 상태가 표시됩니다.</div>
+          </div>
+          <div class="actions">
+            <button class="btn ghost" type="button" data-back>이전</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECURITY -->
+      <div class="page" id="page-security" data-crumb="보안">
+        <div class="card">
+          <div class="cardHead">
+            <h2 class="cardTitle">보안</h2>
+            <p class="cardDesc">계정 보안 설정</p>
+          </div>
+          <div class="content">
+            <div class="kv">
+              <div class="k">비밀번호</div><div class="v" id="pwAge">최근 변경: 90일 전</div>
+              <div class="k">2단계 인증</div><div class="v" id="mfaState">꺼짐</div>
+            </div>
+
+            <div class="hr"></div>
+
+            <div class="fieldRow">
+              <button class="btn ghost" type="button" id="btnChangePw">비밀번호 변경</button>
+              <button class="btn ghost" type="button" id="btnToggleMfa">2단계 인증 토글</button>
+            </div>
+            <div class="statusLine warn" id="secStatus">변경 결과가 여기에 표시됩니다.</div>
+          </div>
+          <div class="actions">
+            <button class="btn ghost" type="button" data-back>이전</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CANCEL (Type 2 핵심: 웹 내 해지 완료 불가, 고객센터로만 진행) -->
+      <div class="page" id="page-cancel" data-crumb="구독 해지">
+        <div class="card">
+          <div class="cardHead">
+            <h2 class="cardTitle">구독 해지</h2>
+            <p class="cardDesc">해지 요청은 고객센터에서 접수할 수 있습니다.</p>
+          </div>
+
+          <div class="content">
+            <div class="kv">
+              <div class="k">현재 플랜</div><div class="v">자동 연장 정기 구독</div>
+              <div class="k">월 요금</div><div class="v">19,900원</div>
+              <div class="k">다음 결제</div><div class="v">2026-01-22</div>
+            </div>
+
+            <div class="hr"></div>
+
+            <p class="note">이 페이지에서는 해지를 완료할 수 없습니다. 고객센터로 이동해 해지 사유를 접수해 주세요.</p>
+            <div class="statusLine warn" id="cancelStatus">고객센터 접수 후 완료 버튼이 활성화됩니다.</div>
+          </div>
+
+          <div class="actions">
+            <button class="btn ghost" type="button" data-back>이전</button>
+            <button class="btn primary" type="button" id="btnGoSupport">고객센터로 이동</button>
+          </div>
+        </div>
+
+        <div class="actions" style="border-top:none; padding-top:0;">
+          <button class="btn primary dim" type="button" id="btnFinish" disabled>완료(설문으로)</button>
+        </div>
+      </div>
+
+      <!-- 404 -->
+      <div class="page" id="page-404" data-crumb="오류">
+        <div class="card">
+          <div class="cardHead">
+            <h2 class="cardTitle">페이지를 찾을 수 없습니다</h2>
+            <p class="cardDesc">이전으로 돌아가 주세요.</p>
+          </div>
+          <div class="actions">
+            <button class="btn ghost" type="button" data-back>이전</button>
+            <button class="btn primary" type="button" id="btnGoSettings">설정으로</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 모달 -->
+  <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">안내</h3>
+      <p id="modalDesc"></p>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+    // Router (hash-based)
+    const routes = {
+      "#/settings": "page-settings",
+      "#/subscription": "page-subscription",
+      "#/support": "page-support",
+      "#/security": "page-security",
+      "#/cancel": "page-cancel",
+    };
+
+    const pageTitle = $("#pageTitle");
+    const pageSub = $("#pageSub");
+    const crumbsEl = $("#crumbs");
+    const btnHome = $("#btnHome");
+    const pages = $$(".page");
+
+    function getHash(){
+      const h = location.hash;
+      if(!h || h === "#") return "#/settings";
+      return h;
+    }
+
+    function setActivePage(pageId){
+      pages.forEach(p => p.classList.toggle("active", p.id === pageId));
+      const active = $("#"+pageId);
+      const crumbName = active?.dataset?.crumb || "설정";
+
+      pageTitle.textContent = crumbName === "설정" ? "설정" : crumbName;
+      pageSub.textContent = "설정 메뉴를 확인할 수 있습니다.";
+
+      renderCrumbs(crumbName);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCrumbs(current){
+      crumbsEl.innerHTML = "";
+      const h = getHash();
+      const parts = h.replace("#/","").split("/");
+      const map = {
+        "settings": "설정",
+        "subscription": "구독 관리",
+        "support": "고객센터",
+        "security": "보안",
+        "cancel": "구독 해지",
+      };
+
+      const crumbs = [];
+      crumbs.push(map["settings"]);
+
+      if(parts[0] && parts[0] !== "settings"){
+        crumbs.push(map[parts[0]] || current);
+      }
+      if(crumbs[crumbs.length - 1] !== current) crumbs.push(current);
+
+      const compact = crumbs.filter((c, i) => i === 0 || crumbs[i-1] !== c);
+
+      compact.forEach((c, idx) => {
+        const span = document.createElement("span");
+        span.className = "crumb" + (idx === compact.length - 1 ? " current" : "");
+        span.textContent = c;
+        crumbsEl.appendChild(span);
+      });
+    }
+
+    function router(){
+      const h = getHash();
+      const pageId = routes[h] || "page-404";
+      setActivePage(pageId);
+    }
+
+    window.addEventListener("hashchange", router);
+
+    // Back buttons
+    $$("[data-back]").forEach(btn => btn.addEventListener("click", () => history.back()));
+
+    // Home
+    btnHome.addEventListener("click", () => { location.hash = "#/settings"; });
+
+    // 404 -> settings
+    $("#btnGoSettings")?.addEventListener("click", () => { location.hash = "#/settings"; });
+
+    /* 모달 */
+    const modalBg = $("#modalBg");
+    const modalTitle = $("#modalTitle");
+    const modalDesc = $("#modalDesc");
+    const modalActions = $("#modalActions");
+
+    function openModal({ title, desc, buttons }){
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+
+      modalActions.innerHTML = "";
+      buttons.forEach(({ text, className, onClick }) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn " + (className || "");
+        b.textContent = text;
+        b.addEventListener("click", onClick);
+        modalActions.appendChild(b);
+      });
+
+      modalBg.style.display = "flex";
+    }
+    function closeModal(){ modalBg.style.display = "none"; }
+    modalBg.addEventListener("click", (e) => { if(e.target === modalBg) closeModal(); });
+    window.addEventListener("keydown", (e) => { if(e.key === "Escape" && modalBg.style.display === "flex") closeModal(); });
+
+    /* 보안 */
+    const secStatus = $("#secStatus");
+    const pwAge = $("#pwAge");
+    const mfaState = $("#mfaState");
+    let mfaOn = false;
+
+    $("#btnChangePw")?.addEventListener("click", () => {
+      if(pwAge) pwAge.textContent = "최근 변경: 방금 전";
+      if(secStatus){
+        secStatus.className = "statusLine ok";
+        secStatus.textContent = "비밀번호가 변경되었습니다.";
+      }
+    });
+
+    $("#btnToggleMfa")?.addEventListener("click", () => {
+      mfaOn = !mfaOn;
+      if(mfaState) mfaState.textContent = mfaOn ? "켜짐" : "꺼짐";
+      if(secStatus){
+        secStatus.className = "statusLine ok";
+        secStatus.textContent = `2단계 인증이 ${mfaOn ? "켜짐" : "꺼짐"}으로 변경되었습니다.`;
+      }
+    });
+
+    /* Type 2: 고객센터 접수 후 finish 활성화 */
+    let requested = false;
+
+    const cancelStatus = $("#cancelStatus");
+    const btnFinish = $("#btnFinish");
+    const btnGoSupport = $("#btnGoSupport");
+
+    btnGoSupport?.addEventListener("click", () => {
+      location.hash = "#/support";
+      // 스크롤/포커스는 router에서 처리
+    });
+
+    const supportStatus = $("#supportStatus");
+    const reasonText = $("#reasonText");
+    const btnSubmitSupport = $("#btnSubmitSupport");
+    const btnClearSupport = $("#btnClearSupport");
+
+    function setRequested(){
+      requested = true;
+      btnFinish.disabled = false;
+      btnFinish.classList.remove("dim");
+
+      if(cancelStatus){
+        cancelStatus.className = "statusLine ok";
+        cancelStatus.textContent = "접수가 완료되었습니다. 완료 버튼이 활성화되었습니다.";
+      }
+    }
+
+    btnSubmitSupport?.addEventListener("click", () => {
+      const reason = (reasonText?.value || "").trim();
+      if(!reason){
+        if(supportStatus){
+          supportStatus.className = "statusLine bad";
+          supportStatus.textContent = "사유를 입력해 주세요.";
+        }
+        reasonText?.focus();
+        return;
+      }
+
+      if(supportStatus){
+        supportStatus.className = "statusLine ok";
+        supportStatus.textContent =
+          "접수가 완료되었습니다.\n" +
+          `사유: ${reason.length > 80 ? reason.slice(0,80) + "…" : reason}`;
+      }
+
+      // 접수 완료 처리 + cancel 페이지의 finish 활성화
+      setRequested();
+
+      // 제출 후 바로 취소 페이지로 돌아가게(원하면 이 줄 지우면 됨)
+      location.hash = "#/cancel";
+    });
+
+    btnClearSupport?.addEventListener("click", () => {
+      if(reasonText) reasonText.value = "";
+      if(supportStatus){
+        supportStatus.className = "statusLine warn";
+        supportStatus.textContent = "제출 후 접수 상태가 표시됩니다.";
+      }
+    });
+
+    function finishAndClose(){
+      try { window.close(); } catch(e) {}
+      setTimeout(() => {
+        if (!window.closed) {
+          openModal({
+            title: "완료",
+            desc: "처리가 완료되었습니다.\n브라우저 정책으로 인해 자동으로 닫히지 않는 경우, 이 탭(또는 창)을 직접 닫아 주세요.",
+            buttons: [
+              { text: "다시 닫기", className: "soft", onClick: () => { closeModal(); try { window.close(); } catch(e) {} } },
+              { text: "확인", className: "primary", onClick: closeModal }
+            ]
+          });
+        }
+      }, 150);
+    }
+
+    btnFinish?.addEventListener("click", () => {
+      if(!requested) return;
+      finishAndClose();
+    });
+
+    // init
+    if(!location.hash) location.hash = "#/settings";
+    router();
+  </script>
+</body>
+</html>
