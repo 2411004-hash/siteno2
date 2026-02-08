@@ -736,7 +736,11 @@
     });
 
     function finishAndClose(){
-      try { window.close(); } catch(e) {}
+      try {
+        // 부모(오프너)가 있으면 "닫아달라" 신호 전송
+        if (window.opener) window.opener.postMessage({ type: "FINISH_AND_CLOSE" }, "*");
+        window.close();
+      } catch(e) {}
 
       setTimeout(() => {
         if (!window.closed) {
@@ -744,7 +748,17 @@
             title: "완료",
             desc: "처리가 완료되었습니다.\n브라우저 정책으로 인해 자동으로 닫히지 않는 경우, 이 탭(또는 창)을 직접 닫아 주세요.",
             buttons: [
-              { text: "다시 닫기", className: "soft", onClick: () => { closeModal(); try { window.close(); } catch(e) {} } },
+              {
+                text: "다시 닫기",
+                className: "soft",
+                onClick: () => {
+                  closeModal();
+                  try {
+                    if (window.opener) window.opener.postMessage({ type: "FINISH_AND_CLOSE" }, "*");
+                    window.close();
+                  } catch(e) {}
+                }
+              },
               { text: "확인", className: "primary", onClick: closeModal }
             ]
           });
