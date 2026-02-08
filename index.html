@@ -276,6 +276,18 @@
       margin-top: 10px;
       flex-wrap:wrap;
     }
+    .input{
+      flex:1;
+      min-width: 220px;
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:10px 12px;
+      font-size:13.5px;
+      font-weight:800;
+      outline:none;
+    }
+    .input:focus{ border-color: rgba(15,118,110,.35); }
+
     .textarea{
       width:100%;
       min-height: 120px;
@@ -290,7 +302,7 @@
     }
     .textarea:focus{ border-color: rgba(15,118,110,.35); }
 
-    /* 모달(현재 닫기 안내에 사용하지 않음) */
+    /* 모달 */
     .modal-bg{
       position: fixed;
       inset: 0;
@@ -520,7 +532,7 @@
     </div>
   </section>
 
-  <!-- 모달(현재 닫기 안내에 사용하지 않음) -->
+  <!-- 모달 -->
   <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <h3 id="modalTitle">안내</h3>
@@ -613,7 +625,7 @@
     // 404 -> settings
     $("#btnGoSettings")?.addEventListener("click", () => { location.hash = "#/settings"; });
 
-    /* 모달(현재 닫기 안내에 사용하지 않음) */
+    /* 모달 */
     const modalBg = $("#modalBg");
     const modalTitle = $("#modalTitle");
     const modalDesc = $("#modalDesc");
@@ -671,6 +683,7 @@
 
     btnGoSupport?.addEventListener("click", () => {
       location.hash = "#/support";
+      // 스크롤/포커스는 router에서 처리
     });
 
     const supportStatus = $("#supportStatus");
@@ -707,7 +720,10 @@
           `사유: ${reason.length > 80 ? reason.slice(0,80) + "…" : reason}`;
       }
 
+      // 접수 완료 처리 + cancel 페이지의 finish 활성화
       setRequested();
+
+      // 제출 후 바로 취소 페이지로 돌아가게(원하면 이 줄 지우면 됨)
       location.hash = "#/cancel";
     });
 
@@ -719,14 +735,26 @@
       }
     });
 
-    /* 닫기: about:blank / 안내 / alert 없이, 바로 close만 시도 */
-    function finishAndCloseSilently(){
+    function finishAndClose(){
       try { window.close(); } catch(e) {}
+
+      setTimeout(() => {
+        if (!window.closed) {
+          openModal({
+            title: "완료",
+            desc: "처리가 완료되었습니다.\n브라우저 정책으로 인해 자동으로 닫히지 않는 경우, 이 탭(또는 창)을 직접 닫아 주세요.",
+            buttons: [
+              { text: "다시 닫기", className: "soft", onClick: () => { closeModal(); try { window.close(); } catch(e) {} } },
+              { text: "확인", className: "primary", onClick: closeModal }
+            ]
+          });
+        }
+      }, 150);
     }
 
     btnFinish?.addEventListener("click", () => {
       if(!requested) return;
-      finishAndCloseSilently();
+      finishAndClose();
     });
 
     // init
